@@ -34,10 +34,10 @@ intellijPlatform {
     buildSearchableOptions = false
 
     pluginConfiguration {
-        name = "ORM2DTO · Pydantic DTO 生成器"
+        name = "ORM2DTO - Pydantic DTO Generator"
         version = "1.1.0"
-        // description / change-notes 由 src/main/resources/META-INF/plugin.xml 提供（双语 HTML）。
-        // 切勿在此重复设置：Gradle 配置会覆盖 plugin.xml 中的富文本，导致排版与双语内容丢失。
+        // description / change-notes 由 src/main/resources/META-INF/plugin.xml 提供。
+        // 切勿在此重复设置：Gradle 配置会覆盖 plugin.xml 中的富文本。
 
         ideaVersion {
             sinceBuild = "263"
@@ -45,6 +45,21 @@ intellijPlatform {
         }
     }
 
+    signing {
+        certificateChain = providers.environmentVariable("CERTIFICATE_CHAIN")
+        privateKey = providers.environmentVariable("PRIVATE_KEY")
+        password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
+    }
+
+    publishing {
+        token = providers.environmentVariable("PUBLISH_TOKEN")
+    }
+
+    pluginVerification {
+        ides {
+            recommended()
+        }
+    }
 }
 
 tasks {

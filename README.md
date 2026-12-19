@@ -121,19 +121,37 @@ Python 源码 → 类体提取 → 各解析器探测打分 → 最优解析器 
 
 ## 构建与测试
 
-环境依赖：JDK 21+（PyCharm 自带 JBR 25 可用）、Gradle 9.2.0。
+环境依赖：JDK 21+（PyCharm 自带 JBR 25 可用）。项目自带 Gradle Wrapper，无需单独安装 Gradle。
 
 ```bash
-export JAVA_HOME="D:/Program Files/JetBrains/PyCharm 2026.2.1/jbr"
-
 # 运行单元测试
-./gradle-9.2.0/bin/gradle test --no-daemon
+./gradlew test
 
 # 构建可分发插件 zip
-./gradle-9.2.0/bin/gradle buildPlugin --no-daemon
+./gradlew buildPlugin
 ```
 
 产物：`build/distributions/orm-to-dto-plugin-1.1.0.zip`
+
+## 签名与发布
+
+插件市场要求签名。签名密钥不入库，通过环境变量提供：
+
+```bash
+export CERTIFICATE_CHAIN="证书链内容"
+export PRIVATE_KEY="私钥内容"
+export PRIVATE_KEY_PASSWORD="私钥密码"
+./gradlew signPlugin        # 生成签名包 *-signed.zip
+```
+
+证书可用 OpenSSL 自签（`openssl genpkey` + `openssl req -x509`），或在插件市场后台生成。
+
+后续版本自动发布：在打 `v*` tag 时，GitHub Actions 会自动构建、签名并发布到插件市场。需先在仓库配置四个 Secret：`CERTIFICATE_CHAIN`、`PRIVATE_KEY`、`PRIVATE_KEY_PASSWORD`、`PUBLISH_TOKEN`。本地手动发布：
+
+```bash
+export PUBLISH_TOKEN="市场后台生成的永久令牌"
+./gradlew publishPlugin
+```
 
 ## 目标 IDE
 
