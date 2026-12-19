@@ -1,0 +1,54 @@
+<idea-plugin>
+    <id>com.devtool.orm-to-pydantic-dto</id>
+    <name>ORM2DTO · Pydantic DTO 生成器</name>
+    <vendor email="noobjohn@qq.com" url="https://github.com/NoobJohn/orm-to-dto-plugin">NoobJohn</vendor>
+
+    <description><![CDATA[
+    <p>在 PyCharm 中把 ORM 模型类<strong>一键转换为 Pydantic v2 DTO</strong>，省去手写重复字段的功夫。</p>
+    <p>选中模型类（或把光标放进类里）右键即可生成，字段类型、可选性、注释自动转换并可在弹窗中微调。</p>
+
+    <p><b>支持的 ORM / 模型写法</b></p>
+    <ul>
+      <li>SQLAlchemy 2.0（<code>Mapped[...]</code> + <code>mapped_column()</code>）</li>
+      <li>SQLAlchemy 1.x（<code>Column(...)</code>）</li>
+      <li>Django ORM（<code>models.XxxField()</code>）</li>
+      <li>Tortoise ORM（<code>fields.XxxField()</code>）</li>
+      <li>Peewee（<code>XxxField()</code>）</li>
+      <li>SQLModel、dataclass / attrs / Pydantic 模型（类型注解）</li>
+    </ul>
+
+    <p><b>主要特性</b></p>
+    <ul>
+      <li>自动识别字段类型、可空性（Optional）与注释，生成 <code>Field(description=...)</code></li>
+      <li>字段表格可勾选包含、切换 Optional、双击编辑注释，支持全选 / 全不选 / 反选</li>
+      <li>敏感字段（password / secret / token 等）默认排除</li>
+      <li>输出方式：复制到剪贴板，或保存到目标目录（默认当前模型文件目录）</li>
+      <li>基于策略模式的可扩展架构，新增 ORM 支持只需添加一个解析器</li>
+    </ul>
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <b>1.1.0</b>
+    <ul>
+      <li>新增 Django、Tortoise ORM、Peewee、SQLModel、dataclass 支持</li>
+      <li>解析器重构为策略模式 + 自动探测，便于扩展</li>
+      <li>增加字段/类名/文件名约束校验与 19 项单元测试</li>
+    </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.python</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="ORM 转 DTO" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="ORMToDTO.GenerateDto"
+                class="com.devtool.ormtodto.GenerateDtoAction"
+                text="生成 Pydantic DTO"
+                description="把 ORM 模型类转换为 Pydantic DTO">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

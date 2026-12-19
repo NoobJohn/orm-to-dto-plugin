@@ -1,0 +1,7 @@
+.gradle/
+.intellijPlatform/
+build/
+gradle-9.2.0/
+gradle-bin.zip
+_scratch/
+.idea/
